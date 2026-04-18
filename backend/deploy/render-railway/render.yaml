@@ -1,0 +1,32 @@
+# Render.com blueprint — auto-deploys from your GitHub repo.
+# Copy this file to your PROJECT ROOT, then sign in at render.com,
+# click "New → Blueprint", connect your repo, and Render reads this.
+
+services:
+  - type: web
+    name: sentinel
+    runtime: python
+    plan: starter        # $7/mo with 512 MB RAM. Use `free` if OK with auto-sleep + limited RAM.
+    region: oregon       # or: frankfurt, singapore, ohio
+
+    buildCommand: |
+      pip install --upgrade pip && \
+      pip install --no-cache-dir -r requirements.txt
+
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+
+    healthCheckPath: /api/status
+
+    envVars:
+      - key: WEAPON_DEVICE
+        value: cpu
+      - key: WEAPON_BOT_TOKEN
+        sync: false       # Mark as secret; fill in Render dashboard
+      - key: WEAPON_CHAT_ID
+        sync: false
+      - key: WEAPON_CONF_THRESHOLD
+        value: "0.45"
+      - key: WEAPON_CAMERA_NAME
+        value: Sentinel Cloud Cam
+      - key: PYTHON_VERSION
+        value: "3.10.13"

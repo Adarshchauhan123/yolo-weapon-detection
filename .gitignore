@@ -1,0 +1,25 @@
+# Secrets — NEVER commit
+.env
+*.env
+.env.local
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Logs and runtime output
+*.log
+tunnel.log
+tunnel-url.txt
+detection_captures/
+uploads/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

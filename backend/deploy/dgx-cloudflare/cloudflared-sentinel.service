@@ -1,0 +1,24 @@
+[Unit]
+Description=Cloudflare Tunnel for Sentinel
+After=network.target sentinel.service
+Requires=sentinel.service
+
+[Service]
+Type=simple
+
+# ───── EDIT THIS ─────
+User=YOUR_USERNAME
+# ─────────────────────
+
+# Runs the tunnel you created with: cloudflared tunnel create sentinel
+# The tunnel name must match the one you created.
+ExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate run sentinel
+
+Restart=on-failure
+RestartSec=5
+
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

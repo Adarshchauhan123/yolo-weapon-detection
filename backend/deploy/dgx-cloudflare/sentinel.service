@@ -1,0 +1,32 @@
+[Unit]
+Description=Sentinel - AI Weapon Detection API
+After=network.target
+# If your DGX needs NVIDIA drivers loaded first, uncomment:
+# After=network.target nvidia-persistenced.service
+
+[Service]
+Type=simple
+
+# ───── EDIT THESE THREE LINES ─────
+User=YOUR_USERNAME
+WorkingDirectory=/home/YOUR_USERNAME/sentinel
+EnvironmentFile=/home/YOUR_USERNAME/sentinel/.env
+# ──────────────────────────────────
+
+# Force the app onto a specific GPU (optional — omit to use GPU 0)
+# Environment="CUDA_VISIBLE_DEVICES=2"
+Environment="PYTHONUNBUFFERED=1"
+
+# Launch command
+ExecStart=/usr/bin/python3 -m uvicorn backend.main:app --host 0.0.0.0 --port 8000
+
+# Auto-restart on crash
+Restart=on-failure
+RestartSec=5
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
